@@ -1,0 +1,40 @@
+modules = ["nodejs-24", "python-3.11"]
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[[ports]]
+localPort = 8080
+externalPort = 80
+
+[[ports]]
+localPort = 8081
+externalPort = 8081
+
+[[ports]]
+localPort = 21443
+externalPort = 3000
+
+[userenv]
+
+[userenv.shared]
+DISCORD_CLIENT_ID = "1486398705551806636"
+DISCORD_GUILD_ID = "1504550999141122058"
+DISCORD_ROLE_STAFF = "1504554418425565354"
+DISCORD_ROLE_OWNER = "1398425974227337330,1296503985443835947"
